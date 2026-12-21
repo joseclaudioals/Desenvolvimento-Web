@@ -1,0 +1,68 @@
+{
+  "quiz": {
+    "titulo": "Quiz: FastAPI e Streamlit",
+    "descricao": "Teste seus conhecimentos sobre desenvolvimento web com FastAPI e Streamlit",
+    "questoes": [
+      {
+        "id": 1,
+        "pergunta": "O que é o FastAPI?",
+        "opcoes": {
+          "A": "Um framework de frontend para criação de interfaces interativas",
+          "B": "Um framework moderno de backend em Python para construção de APIs REST",
+          "C": "Um banco de dados NoSQL orientado a documentos",
+          "D": "Uma biblioteca de visualização de dados baseada em JavaScript"
+        },
+        "resposta_correta": "B",
+        "explicacao": "FastAPI é um framework web moderno e de alta performance para construir APIs com Python, baseado em type hints e nos padrões OpenAPI e JSON Schema."
+      },
+      {
+        "id": 2,
+        "pergunta": "Qual biblioteca Python é utilizada pelo FastAPI para validação de dados e definição de schemas?",
+        "opcoes": {
+          "A": "Marshmallow",
+          "B": "Django Forms",
+          "C": "Pydantic",
+          "D": "WTForms"
+        },
+        "resposta_correta": "C",
+        "explicacao": "O FastAPI utiliza o Pydantic para validação de dados, serialização e documentação automática via type hints."
+      },
+      {
+        "id": 3,
+        "pergunta": "Qual é a principal finalidade do Streamlit?",
+        "opcoes": {
+          "A": "Criar aplicações web interativas de forma rápida, especialmente para ciência de dados e machine learning",
+          "B": "Servir como ORM para bancos de dados relacionais",
+          "C": "Gerenciar filas de mensagens e tarefas assíncronas",
+          "D": "Compilar código Python para executáveis nativos"
+        },
+        "resposta_correta": "A",
+        "explicacao": "Streamlit é uma biblioteca que permite transformar scripts Python em aplicações web interativas com poucas linhas de código, muito usada em dashboards e prototipagem de modelos."
+      },
+      {
+        "id": 4,
+        "pergunta": "Como o Streamlit normalmente consome dados de um backend FastAPI?",
+        "opcoes": {
+          "A": "Através de conexões diretas ao banco de dados do FastAPI",
+          "B": "Por meio de requisições HTTP (ex: usando a biblioteca `requests`) aos endpoints da API",
+          "C": "Importando o arquivo `main.py` do FastAPI diretamente",
+          "D": "Utilizando sockets UDP para troca de mensagens binárias"
+        },
+        "resposta_correta": "B",
+        "explicacao": "O Streamlit se comunica com o FastAPI por meio de requisições HTTP (geralmente GET/POST) usando bibliotecas como `requests` ou `httpx`, consumindo os endpoints expostos pela API."
+      },
+      {
+        "id": 5,
+        "pergunta": "Qual decorator do FastAPI é usado para definir um endpoint que responde a requisições HTTP GET?",
+        "opcoes": {
+          "A": "@app.route('/')",
+          "B": "@app.get('/')",
+          "C": "@app.endpoint('/', method='GET')",
+          "D": "@app.request('GET', '/')"
+        },
+        "resposta_correta": "B",
+        "explicacao": "No FastAPI, usamos decorators como `@app.get()`, `@app.post()`, `@app.put()`, etc., para mapear funções Python a rotas e métodos HTTP correspondentes."
+      }
+    ]
+  }
+}
