@@ -1,0 +1,47 @@
+ body {
+            font-family: "Times New Roman", Times, serif;
+            margin: 20px auto;
+            max-width: 900px;
+        }
+        h1 {
+            text-align: center;
+            font-size: 24px;
+        }
+        fieldset {
+            border: 1px solid #888;
+            margin-bottom: 15px;
+            padding: 10px 15px;
+        }
+        legend {
+            font-weight: bold;
+            font-size: 16px;
+        }
+        .linha {
+            margin-bottom: 4px;
+        }
+        .linha label {
+            display: inline-block;
+            width: 70px;
+        }
+        input[type="text"] {
+            width: 180px;
+        }
+        .opcoes-combustivel {
+            margin-top: 6px;
+            margin-bottom: 6px;
+        }
+        .resultado {
+            font-size: 18px;
+            margin: 4px 0;
+        }
+        .resultado strong {
+            font-weight: bold;
+        }
+        .observacao {
+            margin-top: 80px;
+            font-size: 16px;
+        }
+        .erro {
+            color: #b00;
+            font-weight: bold;
+        }

@@ -1,0 +1,74 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Calculos de Combustível</title>
+    <link href='{% static 'calculadora/style.css' %}' type='text/css' rel='stylesheet'>
+</head>
+<body>
+
+    <h1>Sistema de Calculos de Combustível</h1>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <fieldset>
+            <legend>Consumo</legend>
+
+            <div class="linha">
+                <label for="carro">Carro:</label>
+                <input type="text" id="carro" name="carro" value="{{ carro_input|default:'' }}" required>
+            </div>
+
+            <div class="linha">
+                <label for="valor">Valor:</label>
+                <input type="text" id="valor" name="valor" value="{{ valor_input|default:'' }}" required>
+            </div>
+
+            <div class="linha">
+                <label for="km_atual">Km Atual:</label>
+                <input type="text" id="km_atual" name="km_atual" value="{{ km_atual_input|default:'' }}" required>
+            </div>
+
+            <div class="opcoes-combustivel">
+                <input type="radio" id="alcool" name="combustivel" value="alcool"
+                       {% if combustivel_selecionado != 'gasolina' %}checked{% endif %}>
+                <label for="alcool" style="width:auto;">Álcool 3,15</label>
+
+                <input type="radio" id="gasolina" name="combustivel" value="gasolina"
+                       {% if combustivel_selecionado == 'gasolina' %}checked{% endif %}>
+                <label for="gasolina" style="width:auto;">Gasolina 4.05</label>
+            </div>
+
+            <button type="submit">Calcular</button>
+        </fieldset>
+    </form>
+
+    {% if erro %}
+        <p class="erro">{{ erro }}</p>
+    {% endif %}
+
+    {% if mostrar_resultado %}
+    <fieldset>
+        <legend>Consumo</legend>
+        <p class="resultado">
+            Resultado: Seu <strong>{{ carro }}</strong> irá rodar
+            <strong>{{ km_rodar }} km</strong>, com
+            <strong>R$ {{ valor }}</strong>, e estará em
+            <strong>{{ km_final }}km</strong>
+        </p>
+    </fieldset>
+    {% endif %}
+
+    <div class="observacao">
+        <p>* Observação:</p>
+        <ul>
+            <li>O carro à <strong>álcool</strong> consome <strong>10,5 km</strong> por litro</li>
+            <li>O carro à <strong>gasolina</strong> consome <strong>12,5km</strong> por litro</li>
+        </ul>
+    </div>
+
+</body>
+</html>
