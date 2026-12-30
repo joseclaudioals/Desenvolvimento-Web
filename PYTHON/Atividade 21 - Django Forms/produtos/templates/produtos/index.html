@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro de Produtos</title>
+    <style>
+        body { font-family: sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+        form { display: grid; gap: 0.5rem; max-width: 400px; margin-bottom: 2rem; }
+        label { font-weight: bold; margin-top: 0.5rem; }
+        table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+        th, td { border: 1px solid #ccc; padding: 0.5rem; text-align: left; }
+        th { background: #f4f4f4; }
+        .erro { color: #b00; background: #fee; padding: 0.5rem; border-radius: 4px; }
+        .total td { font-weight: bold; text-align: right; }
+    </style>
+</head>
+<body>
+    <h1>Cadastro de Produtos</h1>
+
+    {% if erro %}
+        <p class="erro">{{ erro }}</p>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+
+        <label for="nome">Nome do produto</label>
+        <input type="text" id="nome" name="nome" required>
+
+        <label for="marca">Marca</label>
+        <input type="text" id="marca" name="marca" required>
+
+        <label for="preco">Preço (R$)</label>
+        <input type="number" id="preco" name="preco" step="0.01" min="0.01" required>
+
+        <label for="quantidade">Quantidade em estoque</label>
+        <input type="number" id="quantidade" name="quantidade" min="0" required>
+
+        <label for="categoria">Categoria</label>
+        <select id="categoria" name="categoria" required>
+            <option value="">-- Selecione --</option>
+            <option value="informatica">Informática</option>
+            <option value="eletronicos">Eletrônicos</option>
+            <option value="vestuario">Vestuário</option>
+        </select>
+
+        <button type="submit" style="margin-top: 1rem;">Cadastrar</button>
+    </form>
+
+    <h2>Produtos cadastrados</h2>
+
+    {% if produtos %}
+    <table>
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Marca</th>
+                <th>Preço</th>
+                <th>Qtd.</th>
+                <th>Categoria</th>
+                <th>Total em estoque</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in produtos %}
+            <tr>
+                <td>{{ p.nome }}</td>
+                <td>{{ p.marca }}</td>
+                <td>R$ {{ p.preco }}</td>
+                <td>{{ p.quantidade }}</td>
+                <td>{{ p.get_categoria_display }}</td>
+                <td>R$ {{ p.total_estoque }}</td>
+            </tr>
+            {% endfor %}
+
+            <tr class="total">
+                <td colspan="5">Total geral do estoque:</td>
+                <td>R$ {{ total_geral }}</td>
+            </tr>
+        </tbody>
+    </table>
+    {% else %}
+        <p>Nenhum produto cadastrado ainda.</p>
+    {% endif %}
+</body>
+</html>

@@ -1,0 +1,56 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Alunos</title>
+    <link href="{% static 'painel/style.css' %}" type="text/css" rel="stylesheet">
+    <style>
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Painel de Alunos</h1>
+        <p class="subtitulo">Acompanhamento de notas e situação acadêmica</p>
+
+        {# Verifica se a lista de alunos não está vazia #}
+        {% if alunos %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Aluno</th>
+                        <th>Nota</th>
+                        <th>Situação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {# Percorre a lista de alunos #}
+                    {% for aluno in alunos %}
+                        <tr>
+                            <td>{{ aluno.nome }}</td>
+                            <td class="nota">{{ aluno.nota|floatformat:1 }}</td>
+                            <td>
+                                {# Estrutura condicional com if / elif / else #}
+                                {% if aluno.nota >= 7 %}
+                                    <span class="badge aprovado">Aprovado</span>
+                                {% elif aluno.nota >= 5 %}
+                                    <span class="badge recuperacao">Recuperação</span>
+                                {% else %}
+                                    <span class="badge reprovado">Reprovado</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="vazio">Nenhum aluno cadastrado até o momento.</p>
+        {% endif %}
+    </div>
+
+</body>
+</html>

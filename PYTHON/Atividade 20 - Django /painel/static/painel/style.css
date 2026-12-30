@@ -1,0 +1,99 @@
+* {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #f0f4f8;
+            color: #2d3748;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+        }
+
+        h1 {
+            font-size: 26px;
+            color: #1a202c;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        p.subtitulo {
+            text-align: center;
+            color: #718096;
+            margin-bottom: 25px;
+            font-size: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        thead {
+            background: #2b6cb0;
+            color: #ffffff;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        tbody tr:hover {
+            background: #f7fafc;
+        }
+
+        .nota {
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .aprovado {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        .recuperacao {
+            background: #fefcbf;
+            color: #744210;
+        }
+
+        .reprovado {
+            background: #fed7d7;
+            color: #822727;
+        }
+
+        .vazio {
+            text-align: center;
+            padding: 30px;
+            color: #a0aec0;
+            font-style: italic;
+        }
